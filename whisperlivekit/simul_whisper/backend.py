@@ -163,6 +163,17 @@ class SimulStreamingASR():
         self.encoder_backend = "whisper"
         preferred_backend = getattr(self, "backend", "auto")
         self.pytorch_path, compatible_whisper_mlx, compatible_faster_whisper = None, True, True
+        
+        # **Swedish language fine-tuned model support**
+        # If Swedish is selected and no custom model_path is provided, use the fine-tuned model
+        if self.lan in ['sv', 'swedish'] and not self.model_path:
+            logger.info("Swedish language detected. Using fine-tuned model: KBLab/kb-whisper-medium")
+            self.model_path = "KBLab/kb-whisper-medium"
+            # Force faster-whisper backend for Hugging Face models
+            if preferred_backend == "auto":
+                preferred_backend = "faster-whisper"
+                logger.info("Auto-selecting faster-whisper backend for Swedish fine-tuned model")
+        
         if self.model_path:
             resolved_model_path = resolve_model_path(self.model_path)
             self._resolved_model_path = resolved_model_path

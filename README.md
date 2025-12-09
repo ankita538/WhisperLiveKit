@@ -52,6 +52,7 @@ pip install whisperlivekit
 
 
 > - See [tokenizer.py](https://github.com/QuentinFuxa/WhisperLiveKit/blob/main/whisperlivekit/simul_whisper/whisper/tokenizer.py) for the list of all available languages.
+> - **Swedish language**: Automatically uses the fine-tuned [KBLab/kb-whisper-medium](https://huggingface.co/KBLab/kb-whisper-medium) model for improved accuracy. See [Swedish Model Documentation](docs/swedish_model.md) for details.
 > - For HTTPS requirements, see the **Parameters** section for SSL configuration options.
 > - The CLI entry point is exposed as both `wlk` and `whisperlivekit-server`; they are equivalent.
 
@@ -87,6 +88,9 @@ See  **Parameters & Configuration** below on how to use them.
 ```bash
 # Large model and translate from french to danish
 wlk --model large-v3 --language fr --target-language da
+
+# Swedish with fine-tuned model (automatically selected)
+wlk --language sv
 
 # Diarization and server listening on */80 
 wlk --host 0.0.0.0 --port 80 --model medium --diarization --language fr

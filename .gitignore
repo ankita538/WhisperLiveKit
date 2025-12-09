@@ -118,6 +118,19 @@ run_*.sh
 
 # Downloaded models
 *.pt 
+models/
+*.bin
+*.onnx
+*.tflite
+*.h5
+*.pb
+*.ckpt
+
+# Large File Storage (LFS)
+*.pth
+*.safetensors
+*.msgpack
+*.model
 
 # Debug & testing
 test_*.py

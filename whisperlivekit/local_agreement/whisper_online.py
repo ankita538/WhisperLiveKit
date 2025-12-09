@@ -90,6 +90,16 @@ def backend_factory(
     has_mlx_weights = False
     has_fw_weights = False
 
+    # **Swedish language fine-tuned model support**
+    # If Swedish is selected and no custom model is provided, use the fine-tuned model
+    if lan in ['sv', 'swedish'] and not custom_reference:
+        logger.info("Swedish language detected. Using fine-tuned model: KBLab/kb-whisper-medium")
+        custom_reference = "KBLab/kb-whisper-medium"
+        # Force faster-whisper backend for Hugging Face models
+        if backend_choice == "auto":
+            backend_choice = "faster-whisper"
+            logger.info("Auto-selecting faster-whisper backend for Swedish fine-tuned model")
+
     if custom_reference:
         resolved_root = resolve_model_path(custom_reference)
         if resolved_root.is_dir():
