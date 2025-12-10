@@ -116,21 +116,81 @@ dmypy.json
 *.wav
 run_*.sh
 
-# Downloaded models
+# Downloaded models and weights
 *.pt 
-models/
+*.pth
 *.bin
 *.onnx
 *.tflite
 *.h5
 *.pb
 *.ckpt
-
-# Large File Storage (LFS)
-*.pth
 *.safetensors
 *.msgpack
 *.model
+*.pkl
+*.pickle
+models/
+checkpoints/
+checkpoint/
+*.ckpt-*
+
+# Model directories
+**/models/
+**/checkpoints/
+**/checkpoint/
+*-finetuned/
+*-finetuned-*/
+*-ct2/
+*-lora/
+whisper-*/
+*whisper*/model/
+*whisper*/checkpoint/
+
+# CTranslate2 models (faster-whisper format)
+*-ct2/
+*.ct2/
+*ctranslate2/
+
+# HuggingFace cache
+.cache/
+**/cache/
+**/.cache/
+transformers_cache/
+huggingface/
+**/.huggingface/
+
+# Training outputs
+runs/
+logs/
+tensorboard/
+wandb/
+mlruns/
+outputs/
+results/
+*.log
+
+# Large audio/video files
+*.wav
+*.mp3
+*.mp4
+*.avi
+*.flac
+*.ogg
+*.m4a
+*.wma
+*.aac
+
+# Zip archives of models
+*-ct2.zip
+*-finetuned.zip
+*model*.zip
+*checkpoint*.zip
+
+# Dataset caches
+**/data/cache/
+**/datasets/cache/
+**/.datasets/
 
 # Debug & testing
 test_*.py
@@ -138,4 +198,3 @@ launch.json
 .DS_Store
 test/*
 nllb-200-distilled-600M-ctranslate2/*
-*.mp3
